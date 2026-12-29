@@ -1,0 +1,2 @@
+Hello from a file on Project65!
+This text crossed the VFS interface.

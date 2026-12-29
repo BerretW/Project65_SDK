@@ -8,6 +8,8 @@ PicoVGA renders graphics independently of the 65C02. Send commands and asset dat
 
 Study `draw_player`, `draw_target`, `move_sprite`, the collision check and asset packets. Move one cell per keypress, compare logical positions, update the score, then move the target. For a real-time game, poll ROM_SCAN instead of blocking, pace updates with the display frame or a measured timer, and budget CPU/bus work. Do not tie physics to the raw CPU busy loop.
 
+Use the [PicoVGA programming reference](PICOVGA.md) and [programmer’s sheet](PROGRAMMER-SHEET.md) for the current 1024-tile atlas protocol.
+
 ## Graphics contracts
 
 - Normal graphics coordinates 320×240 logical pixels, displayed by VGA. Sprite position is its upper-left corner.
@@ -29,4 +31,4 @@ Keyboard input in these examples comes from ACIA/serial. Joystick wiring is boar
 - Load individual and meta-assets in [Asset Editor](ASSETS.md).
 - Keep levels, sprites and maps in separate banks; start with BANKDEMO for the calling convention.
 - Implement menu, pause, input abstraction, fixed-step loop and target hardware tests.
-- See [PicoVGA programming manual (Czech)](https://github.com/BerretW/PicoVGA/blob/1aa37e001545c45fd74dff0892d22d358f6538a5/docs/PicoVGA-dokumentace.md), [TEXT80](https://github.com/BerretW/PicoVGA/blob/1aa37e001545c45fd74dff0892d22d358f6538a5/docs/TEXT80.md) and [terminal service](https://github.com/BerretW/Project65/blob/149fce47e68dd018100cf3f3febfda46728f98de/docs/p65/TERMINAL_ABI.md).
+- See [PicoVGA programming manual (Czech)](https://github.com/BerretW/PicoVGA/blob/bb24114a3a99bcc46715d482c5b4fa37e371f761/docs/PicoVGA-dokumentace.md), [TEXT80](https://github.com/BerretW/PicoVGA/blob/bb24114a3a99bcc46715d482c5b4fa37e371f761/docs/TEXT80.md) and [terminal service](https://github.com/BerretW/Project65/blob/149fce47e68dd018100cf3f3febfda46728f98de/docs/p65/TERMINAL_ABI.md).

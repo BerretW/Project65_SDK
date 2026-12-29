@@ -42,3 +42,14 @@ Uprav `main.asm` a opakuj sestavení. Při vývoji nezapomeň před novým nahr�
 Kompletní sestavení: `python sdk.py build all`.
 
 [Programování](PROGRAMMING.md) · [Vývoj her](GAMES.md) · [Asset Editor](ASSETS.md) · [Kompatibilita](COMPATIBILITY.md)
+
+## Kde hledat funkce ROM a adresy
+
+- [ROM API – kompletní katalog](ROM-REFERENCE.md): adresy od $FF00, parametry v A/X/Y, příznak carry, dostupnost dle ROM profilu, VFS a volání modulů.
+- [Paměťová a I/O mapa](MEMORY-MAP.md): kam ukládat data, zero page, volná RAM, banky, ACIA, VIA, PicoVGA a vektory.
+- [kernel_api.inc](../include/kernel_api.inc): konstanty a makra pro assembler; není nutné opisovat adresy.
+
+Pro běžnou aplikaci používej profil F. Sériový výpis: ROM_PUTS ($FF0C); VGA: PICO_PUTC ($FF60); časovač: OS_TICK_READ ($FF6C); soubory: OS_VFS ($FFB4). Pozor: VFS a rozšířené funkce nejsou dostupné ve všech ROM, vždy ověř profil a příznaky.
+
+- [PicoVGA – programátorská reference](PICOVGA.md): všechny registry, grafické pakety, formát 1024 dlaždic, sprity, palety, audio a SD.
+- [Programátorský tahák](PROGRAMMER-SHEET.md): rychlý přehled adres ROM a grafického čipu, bitů a paketů pro práci vedle editoru.

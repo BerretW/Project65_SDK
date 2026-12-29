@@ -4,7 +4,7 @@
 
 A standalone starter kit for [Project65](https://github.com/BerretW/Project65), AppartusOS and [PicoVGA](https://github.com/BerretW/PicoVGA). Build native banked P65 applications without rebuilding the operating system. Start in assembly, C or AppartusBASIC.
 
-[Český rychlý start](docs/START-CZ.md) · [Programming guide](docs/PROGRAMMING.md) · [Game development](docs/GAMES.md) · [Asset Editor workflow](docs/ASSETS.md) · [Compatibility](docs/COMPATIBILITY.md)
+[Český rychlý start](docs/START-CZ.md) · [Programming guide](docs/PROGRAMMING.md) · [Programmer’s sheet](docs/PROGRAMMER-SHEET.md) · [ROM API reference](docs/ROM-REFERENCE.md) · [Memory and I/O map](docs/MEMORY-MAP.md) · [Game development](docs/GAMES.md) · [Asset Editor workflow](docs/ASSETS.md) · [Compatibility](docs/COMPATIBILITY.md)
 
 ## 1. Install
 
@@ -62,6 +62,13 @@ python sdk.py build all
 ```
 
 Each native example generates an unpadded `.P65` executable and per-bank linker maps under `build/`. BASIC is source code, not a P65 image. Load BASIC.P65 as described in the main Project65 repository and use `LOAD "SD:/GUESS.BAS"`, then `RUN`.
+
+## ROM and hardware reference
+
+- [ROM API reference](docs/ROM-REFERENCE.md): complete public jump table, registers, results, errors, profile/capability checks and VFS request layout.
+- [PicoVGA programming reference](docs/PICOVGA.md): registers, command packets, memory layout, 1024-tile atlas, sprites, palette, audio and SD.
+- [Programmer’s sheet](docs/PROGRAMMER-SHEET.md): condensed CPU/ROM and graphics tables for daily use.
+- [Memory and I/O map](docs/MEMORY-MAP.md): safe RAM, zero-page arguments, EXRAM, ROM vectors and peripheral registers.
 
 ## Directory layout
 

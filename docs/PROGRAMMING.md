@@ -1,5 +1,7 @@
 # Native application programming
 
+For the complete list of callable addresses, registers, flags and ROM profile requirements, see [ROM API reference](ROM-REFERENCE.md). For reserved memory, zero page and peripheral registers, see [Memory and I/O map](MEMORY-MAP.md).
+
 ## CPU and memory
 
 Target W65C02 instructions, including BRA and STZ. Do not assume a 6502 NMOS target. P65 v2 programs execute in the bank window $8000–$BFFF (16 KiB per bank). Up to 32 banks exist on a 512 KiB EXRAM card; ROM, RAMDisk, shell and resident modules consume some resources.

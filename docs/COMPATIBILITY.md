@@ -14,10 +14,14 @@ SDK initial target: 65C02, AppartusOS 2.1 with EXRAM and kernel ABI 3, format P6
 
 The public ABI constants are a snapshot. Some historical comments in the upstream header describe the 40-column mode; consult TEXT80 and terminal ABI for the optional native RP2350 mode. Data and pointers must follow the kernel contract, and never assume external modules preserve application scratch RAM.
 
+For a per-profile breakdown and runtime capability checks, see [ROM reference](ROM-REFERENCE.md).
+
 ## Upstream pins
 
 - Project65: [149fce47e68dd018100cf3f3febfda46728f98de](https://github.com/BerretW/Project65/commit/149fce47e68dd018100cf3f3febfda46728f98de): kernel_api.inc, p65_bank0.cfg, p65_bank.cfg, p65_format.py, p65pack.py, build_identity.py, test_p65_format.py, hello/bankdemo examples.
-- PicoVGA: [1aa37e001545c45fd74dff0892d22d358f6538a5](https://github.com/BerretW/PicoVGA/commit/1aa37e001545c45fd74dff0892d22d358f6538a5): graphics and native text80 protocol reference.
+- ROM and memory reference: [24d3303e19a6c418e2ee1eac0b860583f9c4123f](https://github.com/BerretW/Project65/commit/24d3303e19a6c418e2ee1eac0b860583f9c4123f). The SDK kernel_api.inc is byte-identical to this firmware revision.
+- PicoVGA programming reference: [bb24114a3a99bcc46715d482c5b4fa37e371f761](https://github.com/BerretW/PicoVGA/commit/bb24114a3a99bcc46715d482c5b4fa37e371f761), merged 1024-tile atlas. Same A6 family ID, so probe atlas capacity (see [PicoVGA reference](PICOVGA.md)).
+- Original SDK PicoVGA asset/example pin: [1aa37e001545c45fd74dff0892d22d358f6538a5](https://github.com/BerretW/PicoVGA/commit/1aa37e001545c45fd74dff0892d22d358f6538a5): graphics and native text80 protocol reference.
 
 The SDK does not duplicate firmware ROMs, emulator builds, SDK toolchain binaries or graphic libraries from unrelated projects. When updating ABI snapshots, use a specific upstream commit, compare the kernel jump table, rebuild all sample images and repeat the emulator smoke test. Verify against actual hardware before claiming hardware compatibility for a new build.
 

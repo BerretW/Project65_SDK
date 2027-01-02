@@ -1,5 +1,6 @@
-; Read-only joystick helpers. Default: CS3 port on BigBoard V11.2.1 / V12.
-; Alternate wiring: define P65_JOY_PORT and masks before including.
+; Read-only joystick helpers. Project65 standard: CS3 on BigBoard V11.2.1 / V12.
+; Standard bit order (active-low): R,D,L,U,A,B,unused,unused.
+; Alternate non-standard hardware: define P65_JOY_PORT/masks before including.
 ; Legacy VIA is opt-in (P65_JOY_PORT=$C010) only on machines without SPI;
 ; caller must configure inputs/latch separately. This header NEVER writes VIA.
 .ifndef P65_JOYSTICK_INC

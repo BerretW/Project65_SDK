@@ -1,6 +1,7 @@
 #ifndef P65_JOYSTICK_H
 #define P65_JOYSTICK_H
-/* CS3 default; override only for a documented non-SPI machine. */
+/* Project65 JP1 standard: CS3 $C030, bits 7..2 R,D,L,U,A,B, active low.
+ * Override only for explicitly non-standard, documented hardware. */
 #ifndef P65_JOY_PORT
 #define P65_JOY_PORT 0xC030u
 #endif

@@ -105,7 +105,7 @@ RAMDisk is volatile; do not treat it as persistent storage.
 | $C000–$C00F | ACIA |
 | $C010–$C01F | VIA: PORTA keyboard, PORTB SPI, T1 system tick |
 | $C020–$C02F | IRQ status |
-| $C030–$C03F | CS3 read-only active-low joystick buffer (JP1) |
+| $C030–$C03F | CS3 read-only active-low joystick buffer (JP1), bit7..2 R/D/L/U/A/B |
 | $C080–$C09F | Integrated EXRAM bank selector (32 banks) |
 | $C0C0–$C0CF | CS12 seven-segment latch on write; also slot CS12 |
 | $C0D0–$C0FF | CS13–CS15 expansion; PicoVGA at CS15 |
@@ -169,7 +169,7 @@ The target is R6551, not a WDC65C51 with different transmit behavior.
 DDR bits: 0 input, 1 output. Do not blindly overwrite DDR or read-modify-write
 port registers when other pins are in use. AppartusOS uses T1 for its 100 Hz
 tick; changing T1/ACR/IRQ configuration may break timekeeping. Use OS_TICK_READ.
-Joystick wiring is per machine. V11.2.1 and V12 expose a dedicated read-only CS3 joystick buffer (see above); older/custom VIA-connected controllers are not interchangeable with the V12 SPI bus.
+Project65 standard joystick mapping is R/D/L/U/A/B on bits 7..2, active low. V11.2.1 and V12 expose a dedicated read-only CS3 joystick buffer (see above); older/custom VIA-connected controllers are not interchangeable with the V12 SPI bus.
 
 ### IRQ
 

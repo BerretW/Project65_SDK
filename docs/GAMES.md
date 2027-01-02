@@ -24,7 +24,7 @@ Use the [PicoVGA programming reference](PICOVGA.md) and [programmer’s sheet](P
 
 Native RP2350 80×25 text is a separate text mode (CONTROL bit 3) with 2,000 character bytes and 2,000 attributes. It intentionally does not overlay sprites and graphics layers. Let SHELL.P65 negotiate the mode via the terminal service; for direct access check the A6 bank-12 capability and fence protocol first.
 
-Keyboard input in these examples comes from ACIA/serial. V11.2.1 and V12 use the active-low CS3 joystick port; older/custom machines may use VIA PORTB. Use the [I/O library](IO.md) and never access VIA PORTB for input on V12. USB-HID is not supported. The current kernel rejects keyboard/audio/joystick requirement bits despite reserving them in the image format.
+Keyboard input in these examples comes from ACIA/serial. V11.2.1 and V12 use the active-low CS3 joystick port ($C030), with R/D/L/U/A/B on bits 7/6/5/4/3/2; older/custom machines may use VIA PORTB. Use the [I/O library](IO.md) and never access VIA PORTB for input on V12. USB-HID is not supported. The current kernel rejects keyboard/audio/joystick requirement bits despite reserving them in the image format.
 
 ## Next steps
 

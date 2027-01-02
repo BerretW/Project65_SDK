@@ -299,7 +299,10 @@ MOD_CTL_RUN_ID     = 1
 MOD_CTL_SHELL_ENTER = 2
 MOD_CTL_SHELL_LEAVE = 3
 MOD_CTL_BANK_OWNER  = 4 ; A=physical bank, returns A=owner or C=1 invalid
+MOD_CTL_STORAGE_QUERY = 7 ; A=1 native SPI Flash, older ROM rejects
 MOD_CTL_BOOT_QUERY  = 6 ; shell owner only: A=1 during reset boot, else 0
+MOD_CTL_IRQ_CLEAR   = 8 ; shell owner only: clear the IRQ fault and CLI
+MOD_CTL_HEADER      = 9 ; A=module ID; A/Y -> copy of its header (volatile)
 MOD_CTL_RD_REPLY    = 5 ; A=opaque error token returned in X by OS_RD_*, prints message
 SHELL_ABI_VERSION = 1
 SHELL_WORKSPACE   = $1000
@@ -394,7 +397,7 @@ OS_IFACE_CALL      = $FFA8
 ; X=module ID: run its shutdown and remove it. C=0 done; C=1, A=MOD_ERR_*.
 OS_MOD_UNLOAD      = $FFAB
 
-; BASIC extensions, ABI 1. See docs/p65/BASIC_EXTENSION_ABI.md.
+; BASIC extensions, ABI 1 (removed in V12; the numbers stay reserved).
 ; A BASIC_EXT module starts its code area at $8040 with the ABI version and
 ; its keyword list ("NAME",0 ...,0); the header entry handles every event.
 BASIC_EXT_ABI      = 1

@@ -15,7 +15,8 @@ class SDKTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             for name, banks, hw in [("hello", 1, 1), ("hello_c", 1, 1),
                                     ("bankdemo", 2, 1), ("fileread", 1, 1),
-                                    ("starhunt", 1, 3), ("assetdemo", 1, 3)]:
+                                    ("starhunt", 1, 3), ("assetdemo", 1, 3),
+                                    ("joyread", 1, 1), ("audiotest", 1, 3), ("ioprobe_c", 1, 1)]:
                 with self.subTest(name=name):
                     p = sdk.build(name, tmp, False)
                     data = p.read_bytes()

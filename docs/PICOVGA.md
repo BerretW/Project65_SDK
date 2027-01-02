@@ -1,6 +1,6 @@
 # PicoVGA programming reference
 
-Target: Project65 V11 at $C0F0, RP2350 PGA2350 / Olimex V2, firmware
+Target: Project65 V11/V12 at $C0F0, RP2350 PGA2350 / Olimex V2, firmware
 A7-1024Tiles (API byte still **$A6**). RP2040 and older firmware have
 different limits. Firmware source: [bb24114](https://github.com/BerretW/PicoVGA/tree/bb24114a3a99bcc46715d482c5b4fa37e371f761),
 the merge of the hardware-confirmed atlas branch into main.
@@ -247,6 +247,8 @@ mode 1, mask $02, HUD=0: `1B 08 00 03 01 02 00; 1B 08 02 00`.
 
 ## Audio group $09 (optional)
 
+SDK assembly and C packet helpers are described in [I/O helpers](IO.md). Hardware audio is optional; do not infer audio support from the $A6 ID or a late-block diagnostic.
+
 Six square-wave voices, groups 0 (voices 0–2) and 1 (3–5), shared noise and
 envelope per group. No PCM streaming. Stereo level byte = L+16×R, 0–15 each.
 Frequency 0–16000 Hz; 0 disables voice. Voice flags: 1 tone, 2 noise,
@@ -266,7 +268,7 @@ for envelope shapes, timing, board availability and diagnostics.
 
 ## SD group $0A (optional)
 
-Prefer ROM VFS for files; use raw PicoVGA packets only in a dedicated driver.
+On V12, the ROM has no SD backend: use EE0–EE4 via VFS for files. The raw protocol below is retained for dedicated PicoVGA drivers / legacy V11.
 Do not mix raw and file ownership; one owner at a time. Sectors 512 bytes.
 Bank 4 phase bits: 0 IDLE, 1 BUSY, 2 DONE, 3 ERROR. Owner field (& $0C):
 0 none, 4 raw, 8 file. Bit 7 means rejection. Bank 5 error, bank 6 result.

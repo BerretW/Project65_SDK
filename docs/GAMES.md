@@ -4,7 +4,7 @@ PicoVGA renders graphics independently of the 65C02. Send commands and asset dat
 
 ## First game: STARHUNT
 
-`python sdk.py build starhunt`, copy STARHUNT.P65 to SD, and run `XRUN SD:/STARHUNT.P65`. Use WASD over serial to move a green diamond; collect the three white stars. Q or ESC quits. This is a turn-based example with no timing assumptions. It works in the default 40-column text/sprite mode and temporarily disables native text80. It uses two IDs (0/1) and explicitly hides them at exit. Start after a fresh PicoVGA reset or in the default text/sprite mode; the example does not preserve prior sprites or graphics layers.
+`python sdk.py build starhunt`, upload STARHUNT.P65 to EE0 on V12 and run `XRUN EE0:/STARHUNT.P65` (V11: SD:). Use WASD over serial to move a green diamond; collect the three white stars. Q or ESC quits. This is a turn-based example with no timing assumptions. It works in the default 40-column text/sprite mode and temporarily disables native text80. It uses two IDs (0/1) and explicitly hides them at exit. Start after a fresh PicoVGA reset or in the default text/sprite mode; the example does not preserve prior sprites or graphics layers.
 
 Study `draw_player`, `draw_target`, `move_sprite`, the collision check and asset packets. Move one cell per keypress, compare logical positions, update the score, then move the target. For a real-time game, poll ROM_SCAN instead of blocking, pace updates with the display frame or a measured timer, and budget CPU/bus work. Do not tie physics to the raw CPU busy loop.
 
@@ -24,7 +24,7 @@ Use the [PicoVGA programming reference](PICOVGA.md) and [programmer’s sheet](P
 
 Native RP2350 80×25 text is a separate text mode (CONTROL bit 3) with 2,000 character bytes and 2,000 attributes. It intentionally does not overlay sprites and graphics layers. Let SHELL.P65 negotiate the mode via the terminal service; for direct access check the A6 bank-12 capability and fence protocol first.
 
-Keyboard input in these examples comes from ACIA/serial. Joystick wiring is board/application-specific; do not assume dedicated gamepad registers or USB-HID support. The current kernel rejects keyboard/audio/joystick requirement bits despite reserving them in the image format.
+Keyboard input in these examples comes from ACIA/serial. V11.2.1 and V12 use the active-low CS3 joystick port; older/custom machines may use VIA PORTB. Use the [I/O library](IO.md) and never access VIA PORTB for input on V12. USB-HID is not supported. The current kernel rejects keyboard/audio/joystick requirement bits despite reserving them in the image format.
 
 ## Next steps
 

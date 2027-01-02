@@ -1,6 +1,6 @@
 # Project65 memory and I/O map
 
-V11, 65C02, AppartusOS 2.1 / ABI 3. Addresses are hexadecimal ($ prefix).
+V11/V12, 65C02, kernel ABI 3 (V12 single production kernel). Addresses are hexadecimal ($ prefix).
 For callable firmware services see [ROM reference](ROM-REFERENCE.md).
 This is a CPU address map, not the physical flash or PicoVGA memory map.
 
@@ -98,7 +98,21 @@ a logical disk page, not a CPU address. Never hardcode directory addresses
 for cross-profile software. Use VFS or OS_RD_FIND and related calls.
 RAMDisk is volatile; do not treat it as persistent storage.
 
-## V11 I/O decoding
+## V12 I/O decoding (12-1-1 schematic)
+
+| Address | Device |
+|---|---|
+| $C000–$C00F | ACIA |
+| $C010–$C01F | VIA: PORTA keyboard, PORTB SPI, T1 system tick |
+| $C020–$C02F | IRQ status |
+| $C030–$C03F | CS3 read-only active-low joystick buffer (JP1) |
+| $C080–$C09F | Integrated EXRAM bank selector (32 banks) |
+| $C0C0–$C0CF | CS12 seven-segment latch on write; also slot CS12 |
+| $C0D0–$C0FF | CS13–CS15 expansion; PicoVGA at CS15 |
+
+V12 schematic routes CS12–CS15 to all four expansion connectors; verify card-specific decoding and do not assume the V11 CS4 display latch. The firmware README still lists the V11 display address; this table follows the pinned V12 schematic. Do not write to joystick registers. PORTB: PB0 MOSI, PB1 SCK, PB2–PB6 EE0–EE4 active-low chip selects, PB7 MISO. Never reconfigure PORTB on V12. V12 RAMDisk uses the AP3 layout below. See [V12](V12.md) and [joystick library](IO.md).
+
+## Historical V11 I/O decoding
 
 | Address | Device / select |
 |---|---|
@@ -155,7 +169,7 @@ The target is R6551, not a WDC65C51 with different transmit behavior.
 DDR bits: 0 input, 1 output. Do not blindly overwrite DDR or read-modify-write
 port registers when other pins are in use. AppartusOS uses T1 for its 100 Hz
 tick; changing T1/ACR/IRQ configuration may break timekeeping. Use OS_TICK_READ.
-Joystick wiring is per machine; no assumption of a standard VIA port layout.
+Joystick wiring is per machine. V11.2.1 and V12 expose a dedicated read-only CS3 joystick buffer (see above); older/custom VIA-connected controllers are not interchangeable with the V12 SPI bus.
 
 ### IRQ
 
@@ -196,7 +210,11 @@ For packet tables and tilemaps see the [PicoVGA reference](PICOVGA.md). For exac
 and [SD/fence protocol](https://github.com/BerretW/PicoVGA/blob/bb24114a3a99bcc46715d482c5b4fa37e371f761/docs/PGA2350-SD.md).
 Do not issue writes from multiple sources into one unfinished packet.
 
-## Source
+## V12 sources
+
+[V12 schematic](https://github.com/BerretW/Project65/blob/73ceb1f10133082c54184d0367513a4f93bf8967/hardware/Eagle/V12/W65C02_BigBoard_v12-1-1.sch), [V12 hardware overview](https://github.com/BerretW/Project65/blob/73ceb1f10133082c54184d0367513a4f93bf8967/hardware/systemy/V12.md), [V12 firmware](https://github.com/BerretW/Project65/blob/73ceb1f10133082c54184d0367513a4f93bf8967/Firmware/README.md).
+
+## Historical V11 sources
 
 Based on the pinned [V11 hardware map](https://github.com/BerretW/Project65/blob/24d3303e19a6c418e2ee1eac0b860583f9c4123f/Firmware/README.md#v11-hardware-map),
 [ROM linker configuration](https://github.com/BerretW/Project65/blob/24d3303e19a6c418e2ee1eac0b860583f9c4123f/Firmware/config/appartus_os.cfg),

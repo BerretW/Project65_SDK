@@ -24,7 +24,7 @@ Keep this sheet beside your assembler. Detailed contracts:
 
 A/X or A/Y pointer = low/high; little-endian words; JSR public API, RTS from
 program. C=1 generally error, exceptions EXRAM_INFO and ROM_SCAN.
-Do not switch banks directly from code in EXRAM. Use profile F for full SDK.
+Do not switch banks directly from code in EXRAM. Use the V12 production ROM, or legacy V11 profile F for full SDK. See [V12](V12.md) for unavailable legacy SD calls and [I/O helpers](IO.md) for joystick/audio.
 
 | ROM | Function | Call |
 |---|---|---|

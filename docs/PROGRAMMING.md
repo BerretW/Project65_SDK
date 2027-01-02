@@ -47,17 +47,18 @@ The header is reserved by the source, then filled by the packer. Bank 0 begins a
 `OS_VFS` takes X=operation, A/Y=request pointer. All request structures, paths and transfer buffers belong in fixed RAM, not banked memory. Always zero fields initially; test carry, preserve error code, and close the descriptor. `FILEREAD` demonstrates streaming:
 
 ```text
-COPY SD:/DEMO.TXT RAM:/DEMO
-XRUN SD:/FILEREAD.P65
+COPY EE0:/DEMO.TXT RAM:/DEMO
+XRUN EE0:/FILEREAD.P65
 ```
 
-Copy DEMO.TXT from the example onto the card first. The reader prints the full file in chunks of 64 bytes; nonprintable bytes except CR/LF become dots.
+Upload DEMO.TXT first. On V11 use SD: instead of EE0:. The reader prints the full file in chunks of 64 bytes; nonprintable bytes except CR/LF become dots.
 
 ## Deployment
 
-- SD: use the actual unpadded .P65, not a flash-padded image. Copy to FAT storage; `XRUN SD:/NAME.P65` loads and runs. `XLOAD SD:/NAME.P65`, then `XRUN NAME`, keeps the two operations separate.
+- V12: upload files to EE0: via SHELL RECV / Studio Upload file. See [V12 setup](V12.md).
+- Legacy V11 SD: use the actual unpadded .P65, not a flash-padded image. Copy to FAT storage; `XRUN SD:/NAME.P65` loads and runs. `XLOAD SD:/NAME.P65`, then `XRUN NAME`, keeps the two operations separate.
 - Serial: Studio Serial hardware, correct COM port, 19200 baud 8N1 by default. Studio's Upload program initiates XLOAD SERIAL and XMODEM-CRC. With a separate terminal, type XLOAD SERIAL and send the file via XMODEM-CRC (128-byte blocks), not plain text.
-- Emulator: use Studio with the V11 board, EXRAM and profile-F ROM; for SD tests use the virtual PicoVGA SD device, place SHELL.P65 on the card, and boot. Emulator output is not proof of electrical timing on real hardware.
+- Emulator: current Studio uses the V11 machine model with EXRAM and an attached EE0 image for V12 ROM (see [V12 setup](V12.md)); legacy V11 SD tests use profile F and virtual PicoVGA SD. Emulator output is not proof of electrical timing on real hardware.
 - New build: inspect with `python sdk.py inspect build/NAME.P65`; remove old module with XDEL NAME and reload. Duplicate names can make XRUN ambiguous. XMAP shows bank usage, XLIST resident modules, XINFO module metadata.
 
 ## Troubleshooting
@@ -68,7 +69,7 @@ Copy DEMO.TXT from the example onto the card first. The reader prints the full f
 | Linker overflow | split assembly into additional logical banks or shrink code/data |
 | ?EXRAM/P65 ERROR | correct ABI, hardware requirements and actual valid image |
 | ?NO FREE SLOT / ?NOT ENOUGH BANKS | unload an unused module; preserve required drivers and shell |
-| ?REQUIRES SHELL.P65 | load/run compatible shell or put it on SD and reboot |
+| ?REQUIRES SHELL.P65 | load/run compatible shell or put it on the boot volume (EE0 on V12, SD on V11) and reboot |
 | ?VFS 05 | path and file existence |
 | Nothing on VGA | check PicoVGA hardware, video mode, and game input channel; ROM print uses serial |
 

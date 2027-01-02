@@ -1,7 +1,8 @@
 # AppartusOS ROM and kernel reference
 
-Developer reference for Project65 V11 / 65C02, sourced from Project65
-[24d3303](https://github.com/BerretW/Project65/tree/24d3303e19a6c418e2ee1eac0b860583f9c4123f).
+Developer reference for the V12 production kernel / 65C02, sourced from Project65
+[73ceb1f](https://github.com/BerretW/Project65/tree/73ceb1f10133082c54184d0367513a4f93bf8967).
+The historical V11 profile tables below are retained for existing installations; see the V12 overrides before using them.
 Use [kernel_api.inc](../include/kernel_api.inc) from this SDK instead of
 hardcoding addresses. See [memory and I/O](MEMORY-MAP.md) for RAM allocation and hardware registers.
 
@@ -20,7 +21,18 @@ hardcoding addresses. See [memory and I/O](MEMORY-MAP.md) for RAM allocation and
 | Work with IRQ expansion devices | OS_IRQ_BIND / OS_IRQ_BIND_ACK on E/F |
 | Use the full-screen serial terminal | SHELL.P65 interface $21, not a ROM routine |
 
-## ROM profiles
+## V12 production kernel (current)
+
+Build `build_appartus.bat` for `APPARTUS_OS.bin` (4 MHz default), or `build_appartus.bat 2` / `8` for another clock. There are no A–F/R variants in V12. Minimal ROM is separate and cannot run P65 applications. EXRAM and native SPI NOR EE0 are expected; SHELL.P65 and BASIC.P65 are external modules. See [V12 storage and migration](V12.md).
+
+All documented jump-table addresses below are unchanged. V12 supplies ABI 3, VFS ABI 1, provider/IRQ/shell signatures VFSP/IRQD/IRQA/SHLL version 1. **The following legacy availability notes are superseded on V12:**
+
+- OS_SD_COMMAND, OS_SD_OPEN, OS_SD_IO and all SD write calls return C=1, A=10 (unsupported); OS_SD_WRITE_ABI reads 0. OS_BASIC_EXT also returns C=1, A=10 and BASIC_EXT modules are rejected.
+- EXRAM, RAMDisk maintenance, VFS including provider registration, IRQ binding/ACK, and shell control are present in the production ROM. Backend operation restrictions still apply.
+- Native storage paths EE0:/ through EE4:/ use P65F1, root only. Only one native EE descriptor ($FE) can be open at a time; don't assume all descriptors are 3–5. See [V12](V12.md) for mode restrictions.
+- OS_MOD_CONTROL adds X=7 STORAGE_QUERY (A=1 native SPI Flash; old ROM refuses), 8 IRQ_CLEAR (shell owner only), 9 HEADER (A=module ID, A/Y points to volatile header copy). Test C before using results. No ABI version bump.
+
+## Historical V11 ROM profiles
 
 All images are 16 KiB for one selected ROM bank; the CPU sees firmware
 at $C100–$FFFF. The first 256 image bytes are padding, overlapped by I/O.
@@ -311,7 +323,7 @@ cast fixed ROM addresses to ordinary C function pointers).
 
 ## Source and maintenance
 
-The source of truth is the pinned firmware
+The historical tables originate from the V11 firmware below. The V12 overrides were checked against [current jump table](https://github.com/BerretW/Project65/blob/73ceb1f10133082c54184d0367513a4f93bf8967/Firmware/src/os/appartus_jmptbl_ext.asm) and [public header](https://github.com/BerretW/Project65/blob/73ceb1f10133082c54184d0367513a4f93bf8967/Firmware/src/kernel_api.inc). Historical sources:
 [jump table](https://github.com/BerretW/Project65/blob/24d3303e19a6c418e2ee1eac0b860583f9c4123f/Firmware/src/jumptable.asm),
 [extended table](https://github.com/BerretW/Project65/blob/24d3303e19a6c418e2ee1eac0b860583f9c4123f/Firmware/src/os/appartus_jmptbl_ext.asm)
 and [public header](https://github.com/BerretW/Project65/blob/24d3303e19a6c418e2ee1eac0b860583f9c4123f/Firmware/src/kernel_api.inc).

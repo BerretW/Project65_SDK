@@ -4,7 +4,9 @@
 P65_HEADER
     LDA PICO_BASE+15
     CMP #$A6
-    BNE done
+    BEQ supported
+    RTS
+supported:
     OS_PRINTLN message
     P65_AUDIO_ALL_OFF
     P65_AUDIO_MASTER 1
